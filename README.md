@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Puzzle League
 
-## Getting Started
+A small Next.js scoreboard for sharing results from different puzzle games. It is designed for a small friend group:
 
-First, run the development server:
+- Anyone can read the latest scores.
+- Adding a score requires a shared group code.
+- The database and shared code are only accessed on the server.
+- Supabase stores the scores; the app can be hosted on Vercel's free tier.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Scores are saved as text rather than a number, since games use different result formats (for example `4 / 6` or `02:31`).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install Node.js and run `npm install`.
+2. Create a Supabase project.
+3. In the Supabase SQL Editor, run [`supabase/schema.sql`](./supabase/schema.sql).
+4. Copy `.env.example` to `.env.local` and fill in:
+   - `SUPABASE_URL`: the Project URL from Supabase's API settings.
+   - `SUPABASE_SERVICE_ROLE_KEY`: the server-only `service_role` key from Supabase's API settings. Never put this in a `NEXT_PUBLIC_` variable or expose it in browser code.
+   - `SCORE_SUBMISSION_CODE`: a long, private code to share with your group.
+5. Start the development server with `npm run dev`, then open http://localhost:3000.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+If Supabase is not configured, the page displays setup guidance and score submissions are disabled.
 
-## Learn More
+## Deploy
 
-To learn more about Next.js, take a look at the following resources:
+Deploy the repository to Vercel and add the same three environment variables in the project's settings. Run the SQL schema once in Supabase before using the live site.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Both platforms offer free tiers suitable for a small private group, but their quotas and terms can change. A shared code is a lightweight gate, not individual authentication; anyone who has the code can add scores.
